@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda Chapina | Carrito de Compras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Compra local en Guatemala</p>
+      <h1>Tienda Chapina</h1>
+      <p class="subtext">Productos reales, pago validado y recibo en PDF</p>
+      <p class="rate-note">Tipo de cambio fijo: 1 USD = Q7.80</p>
+    </div>
+    <div class="toolbar">
+      <label class="select-wrap">
+        Moneda
+        <select id="currencySelect" aria-label="Selector de moneda">
+          <option value="GTQ">Quetzales (GTQ)</option>
+          <option value="USD">Dolares (USD)</option>
+        </select>
+      </label>
+
+      <button id="themeToggle" class="btn btn-ghost" type="button">Modo oscuro</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="section-title">
+        <h2>Catalogo</h2>
+        <p>Selecciona productos reales, revisa su descripcion y agregalos al carrito</p>
+      </div>
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="section-title compact">
+        <h2>Carrito</h2>
+        <p id="cartCount">0 productos</p>
+      </div>
+
+      <ul id="cartItems" class="cart-items"></ul>
+
+      <div class="total-box">
+        <span>Total</span>
+        <strong id="cartTotal">Q0.00</strong>
+      </div>
+
+      <div class="actions">
+        <button id="clearCartBtn" type="button" class="btn btn-outline">Vaciar carrito</button>
+      </div>
+
+      <section class="payment-box">
+        <h3>Pago seguro</h3>
+        <form id="paymentForm" novalidate>
+          <label>
+            Nombre completo
+            <input type="text" id="cardName" placeholder="Ej. Maria Lopez" required />
+          </label>
+
+          <label>
+            Correo electronico
+            <input type="email" id="email" placeholder="correo@ejemplo.com" required />
+          </label>
+
+          <label>
+            Numero de tarjeta
+            <input type="text" id="cardNumber" inputmode="numeric" maxlength="16" placeholder="Solo 16 digitos numericos" required />
+          </label>
+          <small class="help-text">Solo se permiten numeros. No uses espacios ni letras.</small>
+
+          <div class="inline-fields">
+            <label>
+              Expiracion (MM/AA)
+              <input type="text" id="expiry" inputmode="numeric" maxlength="5" placeholder="Ejemplo: 08/29" required />
+            </label>
+            <label>
+              CVV
+              <input type="password" id="cvv" inputmode="numeric" maxlength="4" placeholder="3 o 4 digitos" required />
+            </label>
+          </div>
+          <small class="help-text">La fecha debe ser futura. Formato valido: MM/AA.</small>
+
+          <button id="payBtn" type="submit" class="btn btn-primary">Validar y pagar</button>
+        </form>
+
+        <p id="paymentMessage" class="message" aria-live="polite"></p>
+
+        <button id="downloadReceiptBtn" type="button" class="btn btn-secondary" disabled>Generar recibo PDF</button>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="previewModal" class="preview-modal">
+    <button id="closePreviewBtn" class="close-preview" type="button" aria-label="Cerrar">x</button>
+    <img id="previewImage" src="" alt="Vista previa del producto" />
+    <div class="preview-content">
+      <h3 id="previewName"></h3>
+      <p id="previewDescription"></p>
+      <p id="previewPrice" class="preview-price"></p>
+    </div>
+  </dialog>
+</body>
+</html>
