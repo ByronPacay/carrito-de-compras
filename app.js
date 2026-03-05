@@ -252,7 +252,7 @@ function renderProducts() {
 
   if (filtered.length === 0) {
     const emptyCard = document.createElement("article");
-    emptyCard.className = "card";
+    emptyCard.className = "card empty-card";
     emptyCard.innerHTML = `
       <div class="card-body">
         <h3 class="card-title">Sin resultados</h3>
@@ -807,45 +807,171 @@ function generatePDFReceipt() {
     return;
   }
 
-  const doc = new jsPDF();
-  let y = 20;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const marginX = 14;
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const rightX = pageWidth - marginX;
+  const contentWidth = pageWidth - marginX * 2;
+  const colQty = marginX + 2;
+  const colDesc = marginX + 18;
+  const colUnit = pageWidth - 56;
+  const colSubtotal = rightX;
+  const formatGTQ = (value) => `Q${Number(value || 0).toFixed(2)}`;
+  const formatUSD = (value) => `$${convertGTQToUSD(Number(value || 0)).toFixed(2)}`;
 
-  doc.setFontSize(16);
-  doc.text("Tienda Chapina - Recibo de compra", 14, y);
-  y += 10;
+  const parsedDate = new Date(lastReceipt.date);
+  const receiptDate = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+  const formattedDate = receiptDate.toLocaleString("es-GT");
+  const customerName = String(lastReceipt.customerName || "Cliente no disponible");
+  const customerEmail = String(lastReceipt.customerEmail || "Correo no disponible");
 
-  doc.setFontSize(10);
-  doc.text(`Recibo: ${lastReceipt.id}`, 14, y);
-  y += 6;
-  doc.text(`Fecha: ${lastReceipt.date.toLocaleString("es-GT")}`, 14, y);
-  y += 6;
-  doc.text(`Cliente: ${lastReceipt.customerName}`, 14, y);
-  y += 6;
-  doc.text(`Correo: ${lastReceipt.customerEmail}`, 14, y);
-  y += 10;
+  let y = 0;
 
-  doc.text("Detalle:", 14, y);
-  y += 6;
+  const drawTableHeader = () => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.text("Detalle de productos", marginX, y);
+    y += 4;
 
-  lastReceipt.items.forEach((item) => {
-    if (y > 275) {
-      doc.addPage();
-      y = 20;
-    }
+    doc.setFillColor(243, 243, 243);
+    doc.rect(marginX, y, contentWidth, 7, "F");
 
-    doc.text(`${item.name} (x${item.qty})`, 14, y);
-    const linePriceGTQ = `Q${item.subtotalGTQ.toFixed(2)}`;
-    const linePriceUSD = `$${convertGTQToUSD(item.subtotalGTQ).toFixed(2)}`;
-    doc.text(`${linePriceGTQ} | ${linePriceUSD}`, 140, y);
+    doc.setFontSize(8.5);
+    doc.text("Cant.", colQty, y + 4.5);
+    doc.text("Descripcion", colDesc, y + 4.5);
+    doc.text("Unitario", colUnit, y + 4.5, { align: "right" });
+    doc.text("Subtotal", colSubtotal, y + 4.5, { align: "right" });
+    y += 9;
+  };
+
+  const drawFirstPageHeader = () => {
+    y = 18;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.text("TIENDA CHAPINA", marginX, y);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text("Recibo electronico de compra", marginX, y + 5);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.text(String(lastReceipt.id), rightX, y, { align: "right" });
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text(`Fecha: ${formattedDate}`, rightX, y + 5, { align: "right" });
+
+    doc.setDrawColor(180);
+    doc.line(marginX, y + 8, rightX, y + 8);
+    y += 14;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.text("Datos del cliente", marginX, y);
+    y += 5;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text(`Nombre: ${customerName}`, marginX, y);
+    y += 4.5;
+    doc.text(`Correo: ${customerEmail}`, marginX, y);
+    y += 4.5;
+    doc.text("Metodo de pago: Tarjeta", marginX, y);
     y += 6;
-  });
 
-  y += 4;
-  doc.text(`Total GTQ: Q${lastReceipt.totalGTQ.toFixed(2)}`, 14, y);
-  y += 6;
-  doc.text(`Total USD: $${convertGTQToUSD(lastReceipt.totalGTQ).toFixed(2)}`, 14, y);
-  y += 6;
-  doc.text(`Tipo de cambio fijo: 1 USD = Q${lastReceipt.exchangeRate.toFixed(2)}`, 14, y);
+    drawTableHeader();
+  };
+
+  const drawContinuationHeader = () => {
+    y = 16;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text(`TIENDA CHAPINA - ${lastReceipt.id} (continuacion)`, marginX, y);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.text(`Fecha: ${formattedDate}`, rightX, y, { align: "right" });
+    doc.line(marginX, y + 3, rightX, y + 3);
+    y += 8;
+    drawTableHeader();
+  };
+
+  drawFirstPageHeader();
+
+  const items = Array.isArray(lastReceipt.items) ? lastReceipt.items : [];
+  if (items.length === 0) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text("No hay productos en este recibo.", marginX, y);
+    y += 6;
+  } else {
+    items.forEach((item) => {
+      const qty = Number.isFinite(Number(item.qty)) ? Math.max(1, Math.floor(Number(item.qty))) : 1;
+      const unitGTQ = Number.isFinite(Number(item.unitGTQ))
+        ? Number(item.unitGTQ)
+        : Number(item.subtotalGTQ || 0) / qty;
+      const subtotalGTQ = Number.isFinite(Number(item.subtotalGTQ))
+        ? Number(item.subtotalGTQ)
+        : unitGTQ * qty;
+      const description = String(item.name || "Producto");
+      const descLines = doc.splitTextToSize(description, colUnit - colDesc - 6);
+      const rowHeight = Math.max(6, descLines.length * 4.2 + 1);
+
+      if (y + rowHeight > pageHeight - 40) {
+        doc.addPage();
+        drawContinuationHeader();
+      }
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text(String(qty), colQty, y + 4);
+      doc.text(descLines, colDesc, y + 4);
+      doc.text(formatGTQ(unitGTQ), colUnit, y + 4, { align: "right" });
+      doc.text(formatGTQ(subtotalGTQ), colSubtotal, y + 4, { align: "right" });
+      doc.setDrawColor(225);
+      doc.line(marginX, y + rowHeight, rightX, y + rowHeight);
+      y += rowHeight + 1;
+    });
+  }
+
+  if (y > pageHeight - 50) {
+    doc.addPage();
+    y = 24;
+  }
+
+  const totalsY = y + 4;
+  const totalsBoxWidth = 76;
+  const totalsBoxX = rightX - totalsBoxWidth;
+
+  doc.setFillColor(248, 248, 248);
+  doc.rect(totalsBoxX, totalsY, totalsBoxWidth, 24, "F");
+  doc.setDrawColor(190);
+  doc.rect(totalsBoxX, totalsY, totalsBoxWidth, 24);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.text("Subtotal GTQ", totalsBoxX + 3, totalsY + 6);
+  doc.text(formatGTQ(lastReceipt.totalGTQ), totalsBoxX + totalsBoxWidth - 3, totalsY + 6, { align: "right" });
+
+  doc.setFont("helvetica", "bold");
+  doc.text("Total GTQ", totalsBoxX + 3, totalsY + 12);
+  doc.text(formatGTQ(lastReceipt.totalGTQ), totalsBoxX + totalsBoxWidth - 3, totalsY + 12, { align: "right" });
+
+  doc.setFont("helvetica", "normal");
+  doc.text("Total USD", totalsBoxX + 3, totalsY + 18);
+  doc.text(formatUSD(lastReceipt.totalGTQ), totalsBoxX + totalsBoxWidth - 3, totalsY + 18, { align: "right" });
+
+  doc.setFontSize(8);
+  doc.text(
+    `Tipo de cambio aplicado: 1 USD = Q${Number(lastReceipt.exchangeRate || 0).toFixed(2)}`,
+    rightX,
+    totalsY + 29,
+    { align: "right" }
+  );
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  doc.text("Gracias por tu compra. Este documento sirve como comprobante de pago.", marginX, pageHeight - 12);
 
   doc.save(`${lastReceipt.id}.pdf`);
 
