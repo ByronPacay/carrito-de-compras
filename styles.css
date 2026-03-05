@@ -1,4 +1,5 @@
 ﻿:root {
+  /* Variables de color y elevacion para modo claro */
   --bg: #f4efe7;
   --surface: #fffaf2;
   --surface-alt: #efe5d9;
@@ -11,6 +12,7 @@
   --shadow: 0 18px 45px rgba(36, 31, 28, 0.12);
 }
 
+/* Variables alternativas para modo oscuro */
 body.dark {
   --bg: #13191e;
   --surface: #1c252d;
@@ -24,10 +26,12 @@ body.dark {
   --shadow: 0 20px 52px rgba(0, 0, 0, 0.35);
 }
 
+/* Normalizacion basica de caja para todos los elementos */
 * {
   box-sizing: border-box;
 }
 
+/* Estilos base de la pagina */
 body {
   margin: 0;
   padding: 1.25rem;
@@ -40,12 +44,14 @@ body {
   position: relative;
 }
 
+/* Fondo adaptado para modo oscuro */
 body.dark {
   background: radial-gradient(circle at 10% 10%, #223646 0%, transparent 35%),
               radial-gradient(circle at 90% 20%, #154f49 0%, transparent 32%),
               var(--bg);
 }
 
+/* Tipografia principal para titulos y controles */
 h1,
 h2,
 h3,
@@ -55,6 +61,7 @@ select {
   font-family: "Space Grotesk", sans-serif;
 }
 
+/* Encabezado superior */
 .site-header {
   position: relative;
   z-index: 2;
@@ -66,6 +73,7 @@ select {
   flex-wrap: wrap;
 }
 
+/* Etiqueta superior de contexto */
 .eyebrow {
   margin: 0;
   text-transform: uppercase;
@@ -75,11 +83,13 @@ select {
   font-weight: 700;
 }
 
+/* Titulo principal */
 h1 {
   margin: 0.25rem 0;
   font-size: clamp(1.8rem, 2.6vw, 2.7rem);
 }
 
+/* Textos secundarios del encabezado */
 .subtext {
   margin: 0;
   color: var(--muted);
@@ -91,6 +101,7 @@ h1 {
   color: var(--muted);
 }
 
+/* Controles del encabezado (moneda, historial y tema) */
 .toolbar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -99,6 +110,7 @@ h1 {
   min-width: min(100%, 360px);
 }
 
+/* Etiqueta del selector de moneda */
 .select-wrap {
   display: flex;
   flex-direction: column;
@@ -107,6 +119,7 @@ h1 {
   color: var(--muted);
 }
 
+/* Estilo compartido de campos de formulario */
 select,
 input {
   border: 1px solid var(--border);
@@ -116,6 +129,7 @@ input {
   color: var(--text);
 }
 
+/* Contenedor principal con dos columnas */
 .layout {
   position: relative;
   z-index: 2;
@@ -124,6 +138,7 @@ input {
   gap: 1rem;
 }
 
+/* Bloque de titulos de seccion */
 .section-title {
   margin-bottom: 0.8rem;
 }
@@ -141,12 +156,23 @@ input {
   color: var(--muted);
 }
 
+/* Buscador del catalogo */
+.search-wrap {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Rejilla adaptable de productos */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 0.75rem;
 }
 
+/* Tarjeta de producto */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -164,6 +190,7 @@ input {
   cursor: pointer;
 }
 
+/* Cuerpo interno de cada tarjeta */
 .card-body {
   padding: 0.7rem;
   display: grid;
@@ -189,6 +216,7 @@ input {
   min-height: 2.2rem;
 }
 
+/* Pie de tarjeta con precio y boton */
 .card-footer {
   display: flex;
   justify-content: space-between;
@@ -200,6 +228,7 @@ input {
   font-weight: 700;
 }
 
+/* Panel lateral del carrito */
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -209,6 +238,7 @@ input {
   height: fit-content;
 }
 
+/* Lista de productos agregados al carrito */
 .cart-items {
   list-style: none;
   margin: 0;
@@ -239,6 +269,7 @@ input {
   align-items: center;
 }
 
+/* Resumen de total */
 .total-box {
   margin-top: 0.6rem;
   padding-top: 0.65rem;
@@ -248,12 +279,14 @@ input {
   align-items: center;
 }
 
+/* Contenedor de acciones rapidas */
 .actions {
   margin-top: 0.8rem;
   display: grid;
   gap: 0.55rem;
 }
 
+/* Botones generales */
 .btn {
   border: none;
   border-radius: 10px;
@@ -293,6 +326,7 @@ input {
   color: var(--text);
 }
 
+/* Botones pequenos del control de cantidad */
 .mini-btn {
   border: 1px solid var(--border);
   background: transparent;
@@ -303,6 +337,7 @@ input {
   color: var(--text);
 }
 
+/* Seccion del formulario de pago */
 .payment-box {
   margin-top: 1rem;
   border-top: 1px dashed var(--border);
@@ -326,18 +361,27 @@ input {
   color: var(--muted);
 }
 
+/* Texto auxiliar en formularios */
 .help-text {
   font-size: 0.75rem;
   color: var(--muted);
   margin-top: -0.35rem;
 }
 
+/* Etiqueta dinamica para marca de tarjeta */
+.card-brand-hint {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Campos en linea (expiracion y CVV) */
 .inline-fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.45rem;
 }
 
+/* Mensajes de estado del pago */
 .message {
   min-height: 1.2rem;
   font-size: 0.88rem;
@@ -352,6 +396,115 @@ input {
   color: #158361;
 }
 
+/* Contador de ventas */
+.sales-note {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Modales de recibo e historial */
+.choice-modal,
+.history-modal {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  width: min(92vw, 680px);
+  padding: 0;
+}
+
+.choice-modal::backdrop,
+.history-modal::backdrop {
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.modal-content {
+  padding: 1rem;
+}
+
+.modal-content h3 {
+  margin: 0 0 0.4rem;
+}
+
+.modal-content p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Acciones dentro de modales */
+.modal-actions {
+  margin-top: 0.9rem;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+/* Encabezado del historial */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.history-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.history-help {
+  margin: 0.35rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Lista scrollable de ventas */
+.history-list {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* Tarjeta de venta en historial */
+.history-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem;
+  background: var(--surface-alt);
+}
+
+.history-item p {
+  margin: 0.15rem 0;
+}
+
+.history-detail {
+  margin-top: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Botones por venta en historial */
+.history-item-actions {
+  margin-top: 0.55rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.history-btn {
+  padding: 0.4rem 0.58rem;
+  font-size: 0.78rem;
+}
+
+.history-btn-danger {
+  border-color: rgba(195, 50, 50, 0.4);
+  color: #c33232;
+}
+
+/* Modal de vista previa de producto */
 .preview-modal {
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -402,6 +555,7 @@ input {
   cursor: pointer;
 }
 
+/* Formas decorativas de fondo */
 .bg-shape {
   position: fixed;
   border-radius: 50%;
@@ -426,6 +580,7 @@ input {
   left: -60px;
 }
 
+/* Ajustes para tablets y pantallas medianas */
 @media (max-width: 950px) {
   .layout {
     grid-template-columns: 1fr;
@@ -436,6 +591,7 @@ input {
   }
 }
 
+/* Ajustes para moviles */
 @media (max-width: 640px) {
   body {
     padding: 0.85rem;
@@ -443,6 +599,26 @@ input {
 
   .toolbar {
     grid-template-columns: 1fr;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .history-actions {
+    width: 100%;
+  }
+
+  .history-actions .btn {
+    width: 100%;
+  }
+
+  .history-item-actions {
+    flex-direction: column;
+  }
+
+  .history-btn {
+    width: 100%;
   }
 
   .preview-modal img {

@@ -1,132 +1,132 @@
-﻿// Catalogo con productos reales y precios aproximados en Quetzales (GTQ)
+﻿// Catalogo enfocado en productos de informatica y precios aproximados en Quetzales (GTQ)
 const products = [
   {
     id: 1,
-    name: "Audifonos Sony WH-CH520",
-    category: "Audio",
-    priceGTQ: 549,
-    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80",
-    description: "Audifonos inalambricos con hasta 50 horas de bateria."
+    name: "Laptop Lenovo IdeaPad 3",
+    category: "Computacion",
+    priceGTQ: 4699,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80",
+    description: "Laptop para estudio y trabajo con procesador moderno y SSD."
   },
   {
     id: 2,
-    name: "Teclado Logitech K380",
+    name: "Laptop Dell Inspiron 15",
     category: "Computacion",
-    priceGTQ: 299,
-    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80",
-    description: "Teclado bluetooth compacto para laptop, tablet o telefono."
+    priceGTQ: 5299,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80",
+    description: "Equipo de 15 pulgadas ideal para oficina, clases y uso diario."
   },
   {
     id: 3,
-    name: "Mouse Logitech M185",
+    name: "Monitor LG 24 pulgadas IPS",
     category: "Computacion",
-    priceGTQ: 120,
-    image: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80",
-    description: "Mouse inalambrico ergonomico, ideal para oficina o estudio."
+    priceGTQ: 1399,
+    image: "https://images.unsplash.com/photo-1527443195645-1133f7f28990?auto=format&fit=crop&w=900&q=80",
+    description: "Monitor Full HD para productividad, clases virtuales y diseno basico."
   },
   {
     id: 4,
-    name: "Xiaomi Redmi Note 13 8/256",
-    category: "Telefonia",
-    priceGTQ: 1899,
-    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
-    description: "Smartphone con amplia memoria y buena camara para uso diario."
+    name: "Teclado mecanico Redragon K552",
+    category: "Perifericos",
+    priceGTQ: 389,
+    image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80",
+    description: "Teclado mecanico compacto con switches tactiles y retroiluminacion."
   },
   {
     id: 5,
-    name: "Reloj Casio F-91W",
-    category: "Accesorios",
-    priceGTQ: 220,
-    image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=80",
-    description: "Reloj clasico, ligero y resistente al agua para uso cotidiano."
+    name: "Mouse Logitech G203",
+    category: "Perifericos",
+    priceGTQ: 229,
+    image: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80",
+    description: "Mouse optico con buena precision para trabajo y juegos casuales."
   },
   {
     id: 6,
-    name: "Mochila Jansport SuperBreak",
-    category: "Escolar",
-    priceGTQ: 349,
-    image: "https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?auto=format&fit=crop&w=900&q=80",
-    description: "Mochila urbana con buen espacio y compartimiento frontal."
+    name: "SSD NVMe WD Blue SN580 1TB",
+    category: "Almacenamiento",
+    priceGTQ: 749,
+    image: "https://images.unsplash.com/photo-1591799265444-d66432b91588?auto=format&fit=crop&w=900&q=80",
+    description: "Unidad NVMe para mejorar arranque del sistema y carga de programas."
   },
   {
     id: 7,
-    name: "Parlante JBL GO 3",
-    category: "Audio",
-    priceGTQ: 399,
-    image: "https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=900&q=80",
-    description: "Parlante bluetooth portatil con sonido claro y potente."
+    name: "Memoria RAM DDR4 16GB Kingston Fury",
+    category: "Componentes",
+    priceGTQ: 469,
+    image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=900&q=80",
+    description: "Modulo de memoria para mejorar multitarea y rendimiento general."
   },
   {
     id: 8,
-    name: "Cafe molido Antigua 340g",
-    category: "Hogar",
-    priceGTQ: 68,
-    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
-    description: "Cafe guatemalteco de altura, aroma intenso y tostado medio."
+    name: "Router TP-Link Archer C6",
+    category: "Redes",
+    priceGTQ: 499,
+    image: "https://images.unsplash.com/photo-1614624532983-4ce03382d63d?auto=format&fit=crop&w=900&q=80",
+    description: "Router doble banda para casa u oficina con cobertura estable."
   },
   {
     id: 9,
-    name: "Laptop Acer Aspire 5",
-    category: "Computacion",
-    priceGTQ: 4599,
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80",
-    description: "Laptop para trabajo y estudio con buen rendimiento general."
+    name: "Impresora HP Smart Tank 580",
+    category: "Perifericos",
+    priceGTQ: 1999,
+    image: "https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=900&q=80",
+    description: "Impresora multifuncional con sistema de tinta continua."
   },
   {
     id: 10,
-    name: "SSD Kingston NV2 1TB",
-    category: "Computacion",
+    name: "Webcam Logitech C920",
+    category: "Perifericos",
     priceGTQ: 699,
-    image: "https://images.unsplash.com/photo-1591799265444-d66432b91588?auto=format&fit=crop&w=900&q=80",
-    description: "Unidad SSD para acelerar el encendido y carga de programas."
+    image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=900&q=80",
+    description: "Camara web Full HD para videollamadas y clases virtuales."
   },
   {
     id: 11,
-    name: "Monitor Samsung 24 pulgadas",
-    category: "Computacion",
-    priceGTQ: 1299,
-    image: "https://images.unsplash.com/photo-1527443195645-1133f7f28990?auto=format&fit=crop&w=900&q=80",
-    description: "Monitor Full HD ideal para oficina, clases y entretenimiento."
+    name: "Audifonos gamer HyperX Cloud Stinger 2",
+    category: "Perifericos",
+    priceGTQ: 579,
+    image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80",
+    description: "Audifonos con microfono para reuniones, streaming y gaming."
   },
   {
     id: 12,
-    name: "Impresora Epson EcoTank L3250",
-    category: "Oficina",
-    priceGTQ: 1890,
-    image: "https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=900&q=80",
-    description: "Impresora multifuncional con sistema de tinta recargable."
+    name: "UPS Forza 1000VA",
+    category: "Energia",
+    priceGTQ: 889,
+    image: "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=900&q=80",
+    description: "Respaldo electrico para proteger PC y router ante cortes de energia."
   },
   {
     id: 13,
-    name: "Licuadora Oster 2 Velocidades",
-    category: "Hogar",
-    priceGTQ: 499,
-    image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&q=80",
-    description: "Licuadora resistente para batidos, salsas y preparaciones rapidas."
+    name: "Disco duro externo Seagate 2TB",
+    category: "Almacenamiento",
+    priceGTQ: 699,
+    image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=900&q=80",
+    description: "Almacenamiento externo USB para respaldos y archivos pesados."
   },
   {
     id: 14,
-    name: "Sarten Tefal 28cm Antiadherente",
-    category: "Hogar",
-    priceGTQ: 179,
-    image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=900&q=80",
-    description: "Sarten antiadherente para cocinar con menos aceite."
+    name: "Tarjeta grafica GeForce RTX 4060 8GB",
+    category: "Componentes",
+    priceGTQ: 3299,
+    image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=80",
+    description: "GPU para edicion, diseno 3D y juegos en calidad alta."
   },
   {
     id: 15,
-    name: "Tenis Puma Smash V2",
-    category: "Moda",
-    priceGTQ: 599,
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
-    description: "Tenis comodos para uso diario con estilo casual."
+    name: "Placa madre ASUS Prime B550M-A",
+    category: "Componentes",
+    priceGTQ: 1349,
+    image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=900&q=80",
+    description: "Motherboard para procesadores AMD Ryzen con buen balance costo-rendimiento."
   },
   {
     id: 16,
-    name: "Camara Instax Mini 12",
-    category: "Fotografia",
-    priceGTQ: 949,
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
-    description: "Camara instantanea compacta para fotos de recuerdos al momento."
+    name: "Procesador AMD Ryzen 5 5600",
+    category: "Componentes",
+    priceGTQ: 1399,
+    image: "https://images.unsplash.com/photo-1591799265444-d66432b91588?auto=format&fit=crop&w=900&q=80",
+    description: "CPU de 6 nucleos para productividad y gaming en 1080p."
   }
 ];
 
@@ -134,21 +134,32 @@ const products = [
 const cart = new Map();
 const EXCHANGE_RATE_GTQ_PER_USD = 7.8;
 const CARD_DIGITS_GT = 16;
+const CVV_DIGITS_GT = 3;
+const MAX_QTY_PER_PRODUCT = 10;
+const MAX_SALES_HISTORY = 300;
+const SALES_STORAGE_KEY = "tienda_chapina_sales_history";
 let currentCurrency = "GTQ";
 let lastReceipt = null;
 let previewProductId = null;
+let searchTerm = "";
+let isProcessingPayment = false;
+let salesHistory = [];
 
 // Referencias al DOM
 const productGrid = document.getElementById("productGrid");
 const cartItems = document.getElementById("cartItems");
 const cartCount = document.getElementById("cartCount");
 const cartTotal = document.getElementById("cartTotal");
+const salesCount = document.getElementById("salesCount");
 const clearCartBtn = document.getElementById("clearCartBtn");
 const paymentForm = document.getElementById("paymentForm");
 const paymentMessage = document.getElementById("paymentMessage");
 const downloadReceiptBtn = document.getElementById("downloadReceiptBtn");
 const currencySelect = document.getElementById("currencySelect");
+const productSearch = document.getElementById("productSearch");
+const historyBtn = document.getElementById("historyBtn");
 const themeToggle = document.getElementById("themeToggle");
+const payBtn = document.getElementById("payBtn");
 
 const previewModal = document.getElementById("previewModal");
 const previewImage = document.getElementById("previewImage");
@@ -157,9 +168,53 @@ const previewDescription = document.getElementById("previewDescription");
 const previewPrice = document.getElementById("previewPrice");
 const closePreviewBtn = document.getElementById("closePreviewBtn");
 
+const receiptChoiceModal = document.getElementById("receiptChoiceModal");
+const generateReceiptNowBtn = document.getElementById("generateReceiptNowBtn");
+const skipReceiptBtn = document.getElementById("skipReceiptBtn");
+
+const historyModal = document.getElementById("historyModal");
+const historyList = document.getElementById("historyList");
+const closeHistoryBtn = document.getElementById("closeHistoryBtn");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
 const cardNumberInput = document.getElementById("cardNumber");
 const expiryInput = document.getElementById("expiry");
 const cvvInput = document.getElementById("cvv");
+const cardBrandHint = document.getElementById("cardBrandHint");
+const securityHelpText = document.getElementById("securityHelpText");
+
+// Perfiles de marca mas comunes para mostrar una pista visual al usuario
+const CARD_PROFILES = [
+  {
+    id: "mastercard",
+    label: "Mastercard",
+    pattern: /^(5[1-5]|2(?:2[2-9]|[3-6]\d|7[01]|720))/,
+    lengths: [16],
+    cvvDigits: 3
+  },
+  {
+    id: "visa",
+    label: "Visa",
+    pattern: /^4/,
+    lengths: [16],
+    cvvDigits: 3
+  },
+  {
+    id: "discover",
+    label: "Discover",
+    pattern: /^(6011|65|64[4-9])/,
+    lengths: [16],
+    cvvDigits: 3
+  }
+];
+
+// Normaliza texto para comparaciones sin tildes ni diferencias de mayusculas
+function normalizeText(value) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
 // Formatea precio en base a la moneda elegida
 function formatPrice(gtqValue) {
@@ -174,15 +229,41 @@ function convertGTQToUSD(gtqValue) {
   return gtqValue / EXCHANGE_RATE_GTQ_PER_USD;
 }
 
+// Busca un producto por ID dentro del catalogo en memoria
 function getProductById(id) {
   return products.find((product) => product.id === id);
 }
 
-// Renderiza todo el catalogo con una descripcion simple por producto
+// Devuelve productos filtrados segun el termino del buscador
+function getFilteredProducts() {
+  if (!searchTerm) return products;
+
+  const normalizedTerm = normalizeText(searchTerm);
+  return products.filter((product) => {
+    const text = normalizeText(`${product.name} ${product.category} ${product.description}`);
+    return text.includes(normalizedTerm);
+  });
+}
+
+// Renderiza todo el catalogo filtrado por el buscador
 function renderProducts() {
   productGrid.innerHTML = "";
+  const filtered = getFilteredProducts();
 
-  products.forEach((product) => {
+  if (filtered.length === 0) {
+    const emptyCard = document.createElement("article");
+    emptyCard.className = "card";
+    emptyCard.innerHTML = `
+      <div class="card-body">
+        <h3 class="card-title">Sin resultados</h3>
+        <p class="card-description">No se encontraron productos con ese termino.</p>
+      </div>
+    `;
+    productGrid.appendChild(emptyCard);
+    return;
+  }
+
+  filtered.forEach((product) => {
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `
@@ -240,25 +321,282 @@ function renderCart() {
 
   cartCount.textContent = `${totalQty} producto${totalQty === 1 ? "" : "s"}`;
   cartTotal.textContent = formatPrice(totalGTQ);
-
-  // Se deshabilitan acciones cuando no hay productos
   clearCartBtn.disabled = cart.size === 0;
 }
 
+// Actualiza contador visible de ventas registradas
+function updateSalesCount() {
+  salesCount.textContent = `Ventas registradas: ${salesHistory.length}`;
+  clearHistoryBtn.disabled = salesHistory.length === 0;
+}
+
+// Carga historial de ventas guardado en el navegador
+function loadSalesHistory() {
+  try {
+    const raw = localStorage.getItem(SALES_STORAGE_KEY);
+    salesHistory = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(salesHistory)) salesHistory = [];
+  } catch (_error) {
+    salesHistory = [];
+  }
+
+  updateSalesCount();
+}
+
+// Persiste el historial y sincroniza el contador de ventas
+function saveSalesHistory() {
+  localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(salesHistory));
+  updateSalesCount();
+}
+
+// Inserta una venta nueva al inicio del historial
+function addSaleToHistory(saleData) {
+  const totalUSD = convertGTQToUSD(saleData.totalGTQ);
+  salesHistory.unshift({
+    id: saleData.id,
+    dateISO: saleData.date.toISOString(),
+    customerName: saleData.customerName,
+    customerEmail: saleData.customerEmail,
+    totalGTQ: saleData.totalGTQ,
+    totalUSD,
+    itemsCount: saleData.items.reduce((sum, item) => sum + item.qty, 0),
+    lines: saleData.items.map((item) => ({
+      productId: item.productId,
+      name: item.name,
+      qty: item.qty,
+      subtotalGTQ: item.subtotalGTQ
+    }))
+  });
+
+  // Limita el historial para evitar crecimiento infinito en el navegador
+  if (salesHistory.length > MAX_SALES_HISTORY) {
+    salesHistory = salesHistory.slice(0, MAX_SALES_HISTORY);
+  }
+
+  saveSalesHistory();
+}
+
+// Elimina todo el historial de ventas con confirmacion
+function clearSalesHistory() {
+  const confirmDelete = window.confirm("Se eliminara todo el historial de ventas. Deseas continuar?");
+  if (!confirmDelete) return;
+
+  salesHistory = [];
+  saveSalesHistory();
+  renderSalesHistory();
+  setMessage("Historial de ventas eliminado.");
+}
+
+// Obtiene una venta por indice validando limites
+function getHistorySaleAt(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= salesHistory.length) {
+    return null;
+  }
+  return salesHistory[index];
+}
+
+// Resuelve el producto original de una linea de historial
+function resolveHistoryLineProduct(line) {
+  const productId = Number(line?.productId);
+  if (Number.isInteger(productId) && productId > 0) {
+    const productById = getProductById(productId);
+    if (productById) return productById;
+  }
+
+  const lineName = typeof line?.name === "string" ? normalizeText(line.name) : "";
+  if (!lineName) return null;
+  return products.find((product) => normalizeText(product.name) === lineName) || null;
+}
+
+// Elimina una venta puntual del historial
+function removeSaleFromHistory(index) {
+  const sale = getHistorySaleAt(index);
+  if (!sale) return;
+
+  const saleId = sale.id || `VENTA-${index + 1}`;
+  const confirmDelete = window.confirm(`Se eliminara la venta ${saleId}. Deseas continuar?`);
+  if (!confirmDelete) return;
+
+  salesHistory.splice(index, 1);
+  saveSalesHistory();
+  renderSalesHistory();
+  setMessage(`Venta ${saleId} eliminada del historial.`);
+}
+
+// Reagrega al carrito los productos de una venta pasada
+function repeatSaleFromHistory(index) {
+  const sale = getHistorySaleAt(index);
+  if (!sale) return;
+
+  const saleLines = Array.isArray(sale.lines) ? sale.lines : [];
+  if (saleLines.length === 0) {
+    setMessage("Esta venta no contiene productos para repetir.", true);
+    return;
+  }
+
+  let addedUnits = 0;
+  let unavailableProducts = 0;
+  let limitedProducts = 0;
+
+  saleLines.forEach((line) => {
+    const product = resolveHistoryLineProduct(line);
+    if (!product) {
+      unavailableProducts += 1;
+      return;
+    }
+
+    const rawQty = Number(line.qty);
+    const qty = Number.isFinite(rawQty) ? Math.max(1, Math.floor(rawQty)) : 1;
+    const currentQty = cart.get(product.id) || 0;
+    const availableSpace = MAX_QTY_PER_PRODUCT - currentQty;
+
+    if (availableSpace <= 0) {
+      limitedProducts += 1;
+      return;
+    }
+
+    const qtyToAdd = Math.min(qty, availableSpace);
+    cart.set(product.id, currentQty + qtyToAdd);
+    addedUnits += qtyToAdd;
+
+    if (qtyToAdd < qty) {
+      limitedProducts += 1;
+    }
+  });
+
+  if (addedUnits === 0) {
+    setMessage("No se agregaron productos de esta venta. Revisa disponibilidad o limites por producto.", true);
+    return;
+  }
+
+  renderCart();
+
+  const notices = [];
+  if (unavailableProducts > 0) {
+    notices.push(`${unavailableProducts} producto(s) no disponible(s) en el catalogo actual`);
+  }
+  if (limitedProducts > 0) {
+    notices.push(`${limitedProducts} producto(s) ajustado(s) por limite maximo`);
+  }
+
+  const details = notices.length > 0 ? ` (${notices.join("; ")}).` : ".";
+  setMessage(`Se agregaron ${addedUnits} unidad(es) al carrito desde el historial${details}`);
+}
+
+// Renderiza todas las ventas del historial en el modal
+function renderSalesHistory() {
+  historyList.innerHTML = "";
+  clearHistoryBtn.disabled = salesHistory.length === 0;
+
+  if (salesHistory.length === 0) {
+    const empty = document.createElement("article");
+    empty.className = "history-item";
+    const message = document.createElement("p");
+    message.textContent = "No hay ventas registradas aun.";
+    empty.appendChild(message);
+    historyList.appendChild(empty);
+    return;
+  }
+
+  salesHistory.forEach((sale, index) => {
+    const item = document.createElement("article");
+    item.className = "history-item";
+
+    const safeSaleId = typeof sale.id === "string" && sale.id ? sale.id : `VENTA-${index + 1}`;
+    const parsedDate = new Date(sale.dateISO);
+    const safeSaleDate = Number.isNaN(parsedDate.getTime())
+      ? "Fecha no disponible"
+      : parsedDate.toLocaleString("es-GT");
+
+    const safeCustomerName = typeof sale.customerName === "string" && sale.customerName.trim()
+      ? sale.customerName.trim()
+      : "Cliente no disponible";
+    const safeCustomerEmail = typeof sale.customerEmail === "string" && sale.customerEmail.trim()
+      ? sale.customerEmail.trim()
+      : "Correo no disponible";
+    const safeItemsCount = Number.isFinite(Number(sale.itemsCount)) ? Number(sale.itemsCount) : 0;
+    const safeTotalGTQ = Number.isFinite(Number(sale.totalGTQ)) ? Number(sale.totalGTQ) : 0;
+    const safeTotalUSD = Number.isFinite(Number(sale.totalUSD)) ? Number(sale.totalUSD) : 0;
+
+    const safeLines = Array.isArray(sale.lines) ? sale.lines : [];
+    const details = safeLines
+      .map((line) => {
+        const lineQty = Number.isFinite(Number(line.qty))
+          ? Math.max(1, Math.floor(Number(line.qty)))
+          : 1;
+        const lineSubtotal = Number.isFinite(Number(line.subtotalGTQ)) ? Number(line.subtotalGTQ) : 0;
+        const lineName = typeof line.name === "string" && line.name.trim() ? line.name.trim() : "Producto";
+        return `${lineQty} x ${lineName} (Q${lineSubtotal.toFixed(2)})`;
+      })
+      .join(" | ");
+
+    const title = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = safeSaleId;
+    title.appendChild(strong);
+    title.append(` - ${safeSaleDate}`);
+
+    const customer = document.createElement("p");
+    customer.textContent = `Cliente: ${safeCustomerName} (${safeCustomerEmail})`;
+
+    const productsInfo = document.createElement("p");
+    productsInfo.textContent = `Productos: ${safeItemsCount}`;
+
+    const totals = document.createElement("p");
+    totals.textContent = `Total: Q${safeTotalGTQ.toFixed(2)} | $${safeTotalUSD.toFixed(2)}`;
+
+    const detailText = document.createElement("p");
+    detailText.className = "history-detail";
+    detailText.textContent = details || "Sin detalle de productos.";
+
+    const actions = document.createElement("div");
+    actions.className = "history-item-actions";
+
+    const repeatBtn = document.createElement("button");
+    repeatBtn.type = "button";
+    repeatBtn.className = "btn btn-outline history-btn";
+    repeatBtn.dataset.historyAction = "repeat";
+    repeatBtn.dataset.saleIndex = String(index);
+    repeatBtn.textContent = "Repetir compra";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "btn btn-outline history-btn history-btn-danger";
+    deleteBtn.dataset.historyAction = "delete";
+    deleteBtn.dataset.saleIndex = String(index);
+    deleteBtn.textContent = "Eliminar venta";
+
+    actions.append(repeatBtn, deleteBtn);
+    item.append(title, customer, productsInfo, totals, detailText, actions);
+
+    historyList.appendChild(item);
+  });
+}
+
+// Agrega una unidad al carrito respetando el limite por producto
 function addToCart(productId) {
   const currentQty = cart.get(productId) || 0;
+  if (currentQty >= MAX_QTY_PER_PRODUCT) {
+    setMessage(`Limite alcanzado: maximo ${MAX_QTY_PER_PRODUCT} unidades por producto.`, true);
+    return;
+  }
+
   cart.set(productId, currentQty + 1);
   paymentMessage.textContent = "";
   paymentMessage.className = "message";
   renderCart();
 }
 
+// Incrementa o reduce cantidad de un producto dentro del carrito
 function updateCartQty(productId, delta) {
   const currentQty = cart.get(productId) || 0;
   const nextQty = currentQty + delta;
 
   if (nextQty <= 0) {
     cart.delete(productId);
+  } else if (nextQty > MAX_QTY_PER_PRODUCT) {
+    setMessage(`Limite alcanzado: maximo ${MAX_QTY_PER_PRODUCT} unidades por producto.`, true);
+    return;
   } else {
     cart.set(productId, nextQty);
   }
@@ -268,6 +606,7 @@ function updateCartQty(productId, delta) {
   renderCart();
 }
 
+// Vacia completamente el carrito
 function clearCart() {
   cart.clear();
   paymentMessage.textContent = "";
@@ -291,6 +630,7 @@ function openPreview(productId) {
   }
 }
 
+// Cierra el modal de vista previa y limpia el producto seleccionado
 function closePreview() {
   if (previewModal.open) {
     previewModal.close();
@@ -298,10 +638,68 @@ function closePreview() {
   previewProductId = null;
 }
 
-// Valida tarjeta permitiendo solo numeros y longitud fija de 16 digitos
+// Detecta perfil de tarjeta segun prefijo numerico ingresado
+function getCardProfile(number) {
+  const digits = number.replace(/\D/g, "");
+  if (!digits) return null;
+  return CARD_PROFILES.find((profile) => profile.pattern.test(digits)) || null;
+}
+
+// Define cuantos digitos de CVV se usan en este checkout local
+function getExpectedCVVDigits(_cardNumber) {
+  return CVV_DIGITS_GT;
+}
+
+// Ejecuta algoritmo Luhn para validar numero de tarjeta
+function runLuhnCheck(digits) {
+  let sum = 0;
+  let shouldDouble = false;
+
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let digit = Number(digits[i]);
+    if (shouldDouble) {
+      digit *= 2;
+      if (digit > 9) digit -= 9;
+    }
+    sum += digit;
+    shouldDouble = !shouldDouble;
+  }
+
+  return sum % 10 === 0;
+}
+
+// Sincroniza mensajes y limites de CVV en base a la marca detectada
+function syncCardValidationUI() {
+  const digits = cardNumberInput.value.replace(/\D/g, "");
+  const profile = getCardProfile(cardNumberInput.value);
+  const expectedCVV = getExpectedCVVDigits(cardNumberInput.value);
+
+  cvvInput.maxLength = expectedCVV;
+  cvvInput.minLength = expectedCVV;
+  cvvInput.placeholder = `${expectedCVV} digitos`;
+  cvvInput.value = cvvInput.value.replace(/\D/g, "").slice(0, expectedCVV);
+
+  if (cardBrandHint) {
+    if (/^3[47]/.test(digits)) {
+      cardBrandHint.textContent = "Tarjeta detectada: American Express (normalmente usa 15 digitos)";
+    } else {
+      cardBrandHint.textContent = profile
+        ? `Tarjeta detectada: ${profile.label}`
+        : "Tarjeta detectada: sin identificar";
+    }
+  }
+
+  if (securityHelpText) {
+    securityHelpText.textContent = "La fecha debe ser futura. Formato valido: MM/AA. CVV: exactamente 3 digitos.";
+  }
+}
+
+// Valida tarjeta con longitud fija de 16 digitos (checkout demo)
 function isValidCardNumber(number) {
   const digits = number.replace(/\D/g, "");
-  return /^\d{16}$/.test(digits);
+  if (!/^\d+$/.test(digits)) return false;
+  if (digits.length !== CARD_DIGITS_GT) return false;
+  return true;
 }
 
 // Acepta MM/AA y verifica que la fecha no este vencida
@@ -321,6 +719,7 @@ function isValidExpiry(value) {
   return expiryDate >= now;
 }
 
+// Construye el objeto de recibo a partir del contenido actual del carrito
 function buildReceiptData(customerName, customerEmail) {
   const items = [];
   let totalGTQ = 0;
@@ -333,6 +732,7 @@ function buildReceiptData(customerName, customerEmail) {
     totalGTQ += subtotalGTQ;
 
     items.push({
+      productId: product.id,
       name: product.name,
       unitGTQ: product.priceGTQ,
       qty,
@@ -364,11 +764,11 @@ function validatePaymentForm() {
   const expiry = expiryInput.value.trim();
   const cvv = cvvInput.value.trim();
 
-  if (!/^[a-zA-Z\s\u00C0-\u017F]{4,}$/.test(name)) {
-    return "Ingresa un nombre valido (minimo 4 letras).";
+  if (!/^[a-zA-Z\u00C0-\u017F][a-zA-Z\s'.-\u00C0-\u017F]{3,79}$/.test(name)) {
+    return "Ingresa un nombre valido (4 a 80 caracteres, solo letras y separadores basicos).";
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return "Correo electronico invalido.";
   }
 
@@ -380,18 +780,21 @@ function validatePaymentForm() {
     return "Fecha invalida. Usa formato MM/AA y una fecha futura (ejemplo: 08/29).";
   }
 
-  if (!/^\d{3,4}$/.test(cvv)) {
-    return "CVV invalido. Debe tener 3 o 4 digitos numericos.";
+  const expectedCVV = getExpectedCVVDigits(cardNumber);
+  if (!new RegExp(`^\\d{${expectedCVV}}$`).test(cvv)) {
+    return "CVV invalido. Debe tener exactamente 3 digitos numericos.";
   }
 
   return null;
 }
 
+// Muestra mensaje de exito o error en la zona de estado del pago
 function setMessage(text, isError = false) {
   paymentMessage.textContent = text;
   paymentMessage.className = isError ? "message error" : "message ok";
 }
 
+// Genera y descarga el recibo PDF de la ultima compra aprobada
 function generatePDFReceipt() {
   if (!lastReceipt) {
     setMessage("No hay recibo para descargar aun.", true);
@@ -445,35 +848,77 @@ function generatePDFReceipt() {
   doc.text(`Tipo de cambio fijo: 1 USD = Q${lastReceipt.exchangeRate.toFixed(2)}`, 14, y);
 
   doc.save(`${lastReceipt.id}.pdf`);
-  setMessage("Recibo PDF generado correctamente.");
+
+  // Evita que el mismo recibo se genere varias veces
+  lastReceipt = null;
+  downloadReceiptBtn.disabled = true;
+  setMessage("Recibo PDF generado correctamente. Compra finalizada.");
 }
 
+// Abre modal de decision para generar recibo de inmediato
+function openReceiptChoiceModal() {
+  if (typeof receiptChoiceModal.showModal === "function") {
+    receiptChoiceModal.showModal();
+    return;
+  }
+
+  // Fallback para navegadores sin soporte de <dialog>
+  const wantsReceipt = window.confirm("Pago aprobado. Deseas generar el recibo PDF ahora?");
+  if (wantsReceipt) {
+    generatePDFReceipt();
+  } else {
+    setMessage("Compra finalizada. Puedes generar el recibo despues con el boton PDF.");
+  }
+
+  isProcessingPayment = false;
+  payBtn.disabled = false;
+}
+
+// Cierra el modal de decision de recibo si esta abierto
+function closeReceiptChoiceModal() {
+  if (receiptChoiceModal.open) {
+    receiptChoiceModal.close();
+  }
+}
+
+// Procesa el formulario de pago y registra la compra en historial
 function handlePaymentSubmit(event) {
   event.preventDefault();
+  if (isProcessingPayment) return;
+
+  isProcessingPayment = true;
+  payBtn.disabled = true;
 
   const error = validatePaymentForm();
   if (error) {
     setMessage(error, true);
+    isProcessingPayment = false;
+    payBtn.disabled = false;
     return;
   }
 
   const customerName = document.getElementById("cardName").value.trim();
   const customerEmail = document.getElementById("email").value.trim();
 
+  // Se registra una venta completa antes de limpiar el carrito
   lastReceipt = buildReceiptData(customerName, customerEmail);
+  addSaleToHistory(lastReceipt);
   downloadReceiptBtn.disabled = false;
 
-  // Simula confirmacion de pago y vacia el carrito despues de cobrar
   clearCart();
   paymentForm.reset();
-  setMessage("Pago validado y aprobado. Puedes descargar tu recibo PDF.");
+  syncCardValidationUI();
+  openReceiptChoiceModal();
+  setMessage("Pago validado y aprobado. Compra registrada en el historial.");
 }
 
+// Cambia el texto del boton de tema segun el modo activo
 function updateThemeButtonText() {
   const isDark = document.body.classList.contains("dark");
   themeToggle.textContent = isDark ? "Modo claro" : "Modo oscuro";
 }
 
+// Carga tema guardado en localStorage
 function loadTheme() {
   const savedTheme = localStorage.getItem("shop-theme");
   if (savedTheme === "dark") {
@@ -482,6 +927,7 @@ function loadTheme() {
   updateThemeButtonText();
 }
 
+// Registra todos los listeners de eventos de la interfaz
 function setupEvents() {
   productGrid.addEventListener("click", (event) => {
     const addButton = event.target.closest("[data-add-id]");
@@ -517,14 +963,69 @@ function setupEvents() {
 
   closePreviewBtn.addEventListener("click", closePreview);
   previewModal.addEventListener("click", (event) => {
-    const clickOutside = event.target === previewModal;
-    if (clickOutside) closePreview();
+    if (event.target === previewModal) closePreview();
+  });
+
+  // Ventana de decision para recibo al finalizar el pago
+  generateReceiptNowBtn.addEventListener("click", () => {
+    closeReceiptChoiceModal();
+    generatePDFReceipt();
+  });
+
+  skipReceiptBtn.addEventListener("click", () => {
+    closeReceiptChoiceModal();
+    setMessage("Compra finalizada. Puedes generar el recibo despues con el boton PDF.");
+  });
+
+  receiptChoiceModal.addEventListener("close", () => {
+    isProcessingPayment = false;
+    payBtn.disabled = false;
+  });
+
+  receiptChoiceModal.addEventListener("click", (event) => {
+    if (event.target === receiptChoiceModal) closeReceiptChoiceModal();
+  });
+
+  historyBtn.addEventListener("click", () => {
+    renderSalesHistory();
+    if (typeof historyModal.showModal === "function") {
+      historyModal.showModal();
+    }
+  });
+
+  closeHistoryBtn.addEventListener("click", () => {
+    if (historyModal.open) historyModal.close();
+  });
+
+  clearHistoryBtn.addEventListener("click", clearSalesHistory);
+
+  historyList.addEventListener("click", (event) => {
+    const actionBtn = event.target.closest("[data-history-action]");
+    if (!actionBtn) return;
+
+    const saleIndex = Number(actionBtn.dataset.saleIndex);
+    if (!Number.isInteger(saleIndex)) return;
+
+    const action = actionBtn.dataset.historyAction;
+    if (action === "repeat") repeatSaleFromHistory(saleIndex);
+    if (action === "delete") removeSaleFromHistory(saleIndex);
+  });
+
+  historyModal.addEventListener("click", (event) => {
+    if (event.target === historyModal) historyModal.close();
+  });
+
+  // Buscador en tiempo real por nombre, categoria o descripcion
+  productSearch.addEventListener("input", (event) => {
+    searchTerm = event.target.value.trim();
+    renderProducts();
   });
 
   // Solo deja escribir numeros en tarjeta y limita a 16 digitos
   cardNumberInput.addEventListener("input", (event) => {
     const digitsOnly = event.target.value.replace(/\D/g, "").slice(0, CARD_DIGITS_GT);
     event.target.value = digitsOnly;
+    syncCardValidationUI();
   });
 
   // Formato automatico para expiracion: MM/AA, forzando mes valido (01-12)
@@ -536,7 +1037,6 @@ function setupEvents() {
     }
 
     if (digitsOnly.length === 1) {
-      // Si inicia con 2-9, completa como 02-09 para evitar meses invalidos
       event.target.value = Number(digitsOnly) > 1 ? `0${digitsOnly}` : digitsOnly;
       return;
     }
@@ -552,7 +1052,7 @@ function setupEvents() {
 
   // Solo permite digitos en CVV
   cvvInput.addEventListener("input", (event) => {
-    event.target.value = event.target.value.replace(/\D/g, "").slice(0, 4);
+    event.target.value = event.target.value.replace(/\D/g, "").slice(0, CVV_DIGITS_GT);
   });
 
   currencySelect.addEventListener("change", (event) => {
@@ -560,7 +1060,6 @@ function setupEvents() {
     renderProducts();
     renderCart();
 
-    // Si hay modal abierto, refresca el precio mostrado
     if (previewModal.open && previewProductId) {
       const product = getProductById(previewProductId);
       if (product) previewPrice.textContent = `Precio: ${formatPrice(product.priceGTQ)}`;
@@ -575,11 +1074,16 @@ function setupEvents() {
   });
 }
 
+// Inicializa la aplicacion al cargar la pagina
 function initStore() {
   loadTheme();
+  loadSalesHistory();
   setupEvents();
+  syncCardValidationUI();
   renderProducts();
   renderCart();
 }
 
+// Punto de entrada de la aplicacion
 initStore();
+

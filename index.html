@@ -1,20 +1,26 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
+  <!-- Metadatos base del documento -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tienda Chapina | Carrito de Compras</title>
+  <!-- Fuentes tipograficas del proyecto -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Hoja de estilos principal -->
   <link rel="stylesheet" href="styles.css" />
+  <!-- Libreria para generar PDF y logica principal de la tienda -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+  <!-- Formas decorativas de fondo -->
   <div class="bg-shape bg-shape-1"></div>
   <div class="bg-shape bg-shape-2"></div>
 
+  <!-- Encabezado principal con marca, moneda y acciones globales -->
   <header class="site-header">
     <div>
       <p class="eyebrow">Compra local en Guatemala</p>
@@ -31,23 +37,32 @@
         </select>
       </label>
 
+      <button id="historyBtn" class="btn btn-outline" type="button">Historial de ventas</button>
       <button id="themeToggle" class="btn btn-ghost" type="button">Modo oscuro</button>
     </div>
   </header>
 
+  <!-- Estructura principal: catalogo + panel de carrito -->
   <main class="layout">
+    <!-- Catalogo de productos -->
     <section>
       <div class="section-title">
         <h2>Catalogo</h2>
-        <p>Selecciona productos reales, revisa su descripcion y agregalos al carrito</p>
+        <p>Selecciona productos de informatica, revisa su descripcion y agregalos al carrito</p>
       </div>
+      <label class="search-wrap" for="productSearch">
+        Buscar producto
+        <input id="productSearch" type="search" placeholder="Ej. laptop, monitor, SSD..." />
+      </label>
       <div id="productGrid" class="product-grid" aria-live="polite"></div>
     </section>
 
+    <!-- Panel lateral: carrito, total y pago -->
     <aside class="panel">
       <div class="section-title compact">
         <h2>Carrito</h2>
         <p id="cartCount">0 productos</p>
+        <p id="salesCount" class="sales-note">Ventas registradas: 0</p>
       </div>
 
       <ul id="cartItems" class="cart-items"></ul>
@@ -61,24 +76,25 @@
         <button id="clearCartBtn" type="button" class="btn btn-outline">Vaciar carrito</button>
       </div>
 
+      <!-- Formulario de pago con validaciones reales -->
       <section class="payment-box">
         <h3>Pago seguro</h3>
         <form id="paymentForm" novalidate>
           <label>
             Nombre completo
-            <input type="text" id="cardName" placeholder="Ej. Maria Lopez" required />
+            <input type="text" id="cardName" maxlength="80" placeholder="Ej. Maria Lopez" required />
           </label>
 
           <label>
             Correo electronico
-            <input type="email" id="email" placeholder="correo@ejemplo.com" required />
+            <input type="email" id="email" maxlength="120" placeholder="correo@ejemplo.com" required />
           </label>
 
           <label>
             Numero de tarjeta
-            <input type="text" id="cardNumber" inputmode="numeric" maxlength="16" placeholder="Solo 16 digitos numericos" required />
+            <input type="text" id="cardNumber" inputmode="numeric" maxlength="16" minlength="16" placeholder="16 digitos numericos" required />
           </label>
-          <small class="help-text">Solo se permiten numeros. No uses espacios ni letras.</small>
+          <small id="cardBrandHint" class="help-text card-brand-hint">Tarjeta detectada: sin identificar</small>
 
           <div class="inline-fields">
             <label>
@@ -87,21 +103,51 @@
             </label>
             <label>
               CVV
-              <input type="password" id="cvv" inputmode="numeric" maxlength="4" placeholder="3 o 4 digitos" required />
+              <input type="password" id="cvv" inputmode="numeric" maxlength="3" minlength="3" placeholder="3 digitos" required />
             </label>
           </div>
-          <small class="help-text">La fecha debe ser futura. Formato valido: MM/AA.</small>
+          <small id="securityHelpText" class="help-text">La fecha debe ser futura. Formato valido: MM/AA. CVV: exactamente 3 digitos.</small>
 
           <button id="payBtn" type="submit" class="btn btn-primary">Validar y pagar</button>
         </form>
 
+        <!-- Mensaje dinamico de estado del pago -->
         <p id="paymentMessage" class="message" aria-live="polite"></p>
 
+        <!-- Descarga manual del recibo generado -->
         <button id="downloadReceiptBtn" type="button" class="btn btn-secondary" disabled>Generar recibo PDF</button>
       </section>
     </aside>
   </main>
 
+  <!-- Modal para decidir si se genera el recibo inmediatamente -->
+  <dialog id="receiptChoiceModal" class="choice-modal">
+    <div class="modal-content">
+      <h3>Pago aprobado</h3>
+      <p>Tu compra se registro correctamente. Deseas generar el recibo PDF ahora?</p>
+      <div class="modal-actions">
+        <button id="generateReceiptNowBtn" class="btn btn-secondary" type="button">Si, generar PDF</button>
+        <button id="skipReceiptBtn" class="btn btn-outline" type="button">No, despues</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal de historial con acciones por venta -->
+  <dialog id="historyModal" class="history-modal">
+    <div class="modal-content">
+      <div class="history-header">
+        <h3>Historial de ventas</h3>
+        <div class="history-actions">
+          <button id="clearHistoryBtn" class="btn btn-outline" type="button">Eliminar historial</button>
+          <button id="closeHistoryBtn" class="btn btn-outline" type="button">Cerrar</button>
+        </div>
+      </div>
+      <p class="history-help">Aqui se registran todas las compras realizadas. Puedes repetir una compra o eliminar una venta puntual.</p>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal de vista previa de producto -->
   <dialog id="previewModal" class="preview-modal">
     <button id="closePreviewBtn" class="close-preview" type="button" aria-label="Cerrar">x</button>
     <img id="previewImage" src="" alt="Vista previa del producto" />
